@@ -4,7 +4,8 @@
 // → Sarvam Bulbul v3 TTS reads the diagnosis aloud
 
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { Camera, Upload, X, Loader2, Volume2, VolumeX, RefreshCw, Microscope } from 'lucide-react';
+import { Camera, Upload, X, Loader2, Volume2, VolumeX, RefreshCw, Microscope, History, Trash2 } from 'lucide-react';
+import { saveDiagnosisResult, getDiagnosisHistory, deleteDiagnosisScan, compressImageForStorage } from '../services/firebase';
 import { speaker } from '../services/voice';
 import { useApp } from '../contexts/AppContext';
 
@@ -69,6 +70,10 @@ const UI = {
     capture: 'படம் எடு',
     recapture: 'மீண்டும் எடு',
     switchCamera: 'கேமரா மாற்று',
+    history: 'முந்தைய ஸ்கேன்கள்',
+    noHistory: 'இதுவரை ஸ்கேன் இல்லை',
+    saved: 'சேமிக்கப்பட்டது ✓',
+    deleteConfirm: 'இந்த ஸ்கேனை நீக்கவா?',
   },
   en: {
     title: 'Disease Analyzer',
@@ -86,6 +91,10 @@ const UI = {
     capture: 'Capture',
     recapture: 'Retake',
     switchCamera: 'Flip Camera',
+    history: 'Scan History',
+    noHistory: 'No scans yet',
+    saved: 'Saved ✓',
+    deleteConfirm: 'Delete this scan?',
   },
   hi: {
     title: 'रोग पहचान',
@@ -103,6 +112,10 @@ const UI = {
     capture: 'खींचें',
     recapture: 'दोबारा लें',
     switchCamera: 'कैमरा बदलें',
+    history: 'पिछले स्कैन',
+    noHistory: 'अभी कोई स्कैन नहीं',
+    saved: 'सेव हो गया ✓',
+    deleteConfirm: 'यह स्कैन हटाएं?',
   },
 };
 

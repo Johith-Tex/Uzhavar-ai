@@ -1209,3 +1209,181 @@ a { text-decoration: none; color: inherit; }
   color: var(--red); padding: 10px 20px; border-radius: var(--radius-sm);
   font-size: 14px; font-weight: 700; cursor: pointer; font-family: var(--font-tamil);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   MANDI PAGE — Live Market Prices
+═══════════════════════════════════════════════════════════════ */
+.mandi-page {
+  display: flex; flex-direction: column; height: 100%;
+  overflow-y: auto; padding: 14px 12px 20px;
+  gap: 10px;
+}
+.mandi-page::-webkit-scrollbar { width: 3px; }
+.mandi-page::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* Header */
+.mandi-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 0 6px;
+}
+.mandi-header-left { display: flex; align-items: center; gap: 10px; }
+.mandi-icon { font-size: 32px; filter: drop-shadow(0 0 8px rgba(72,201,106,0.4)); flex-shrink:0; }
+.mandi-title { font-size: 17px; font-weight: 800; color: var(--accent-bright); margin-bottom: 2px; }
+.mandi-sub   { font-size: 11.5px; color: var(--text2); line-height: 1.4; }
+.mandi-header-right { display: flex; align-items: center; gap: 8px; }
+
+/* Live / Est badge */
+.mandi-badge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; padding: 4px 9px;
+  border-radius: 20px; border: 1.5px solid;
+}
+.mandi-badge--live {
+  color: var(--accent-bright); border-color: var(--accent-dim);
+  background: rgba(72,201,106,0.12);
+}
+.mandi-badge--est {
+  color: var(--gold); border-color: var(--gold-dim);
+  background: rgba(240,180,41,0.1);
+}
+.live-pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.4; transform:scale(0.7); }
+}
+
+/* Refresh button */
+.mandi-refresh {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface); border: 1.5px solid var(--border2);
+  color: var(--text2); transition: all 0.2s;
+}
+.mandi-refresh:hover:not(:disabled) { color: var(--accent); border-color: var(--accent-dim); }
+.mandi-refresh:disabled { opacity: 0.5; }
+
+/* Last updated */
+.mandi-updated {
+  font-size: 11px; color: var(--text3);
+  padding: 2px 0;
+}
+
+/* Search bar */
+.mandi-search-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.mandi-search-icon {
+  position: absolute; left: 11px; color: var(--text3); pointer-events: none;
+}
+.mandi-search {
+  width: 100%; background: var(--surface); border: 1.5px solid var(--border);
+  color: var(--text); padding: 9px 36px 9px 34px;
+  border-radius: var(--radius-sm); font-size: 13.5px; outline: none;
+  transition: border-color 0.2s;
+}
+.mandi-search:focus { border-color: var(--accent-dim); }
+.mandi-search::placeholder { color: var(--text3); }
+.mandi-search-clear {
+  position: absolute; right: 11px; color: var(--text3);
+  font-size: 12px; padding: 2px 4px; border-radius: 4px;
+  transition: color 0.2s;
+}
+.mandi-search-clear:hover { color: var(--text); }
+
+/* Market filter chips */
+.mandi-chips {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+}
+.mandi-chips::-webkit-scrollbar { display: none; }
+.mandi-chip {
+  flex-shrink: 0; padding: 5px 13px; border-radius: 20px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  color: var(--text2); font-size: 12px; font-weight: 600;
+  transition: all 0.18s; white-space: nowrap;
+}
+.mandi-chip:hover { border-color: var(--accent-dim); color: var(--text); }
+.mandi-chip--active {
+  background: rgba(72,201,106,0.15); border-color: var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+/* Skeleton loader */
+.mandi-skeleton-list { display: flex; flex-direction: column; gap: 10px; }
+.mandi-skeleton {
+  height: 90px; border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Empty state */
+.mandi-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 40px 0; color: var(--text3); font-size: 14px;
+}
+.mandi-empty span:first-child { font-size: 32px; }
+
+/* Price list */
+.mandi-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* Price card */
+.mandi-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px;
+  transition: border-color 0.2s, transform 0.15s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mandi-card:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* Card top row */
+.mandi-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mandi-crop-info { display: flex; align-items: center; gap: 9px; }
+.mandi-emoji { font-size: 26px; flex-shrink: 0; }
+.mandi-crop-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.mandi-variety  { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+.mandi-price-block { text-align: right; }
+.mandi-modal { font-size: 20px; font-weight: 900; color: var(--accent-bright); }
+.mandi-unit  { font-size: 11px; color: var(--text3); }
+
+/* Card mid row */
+.mandi-card-mid {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.mandi-per-kg { font-size: 12px; color: var(--text2); }
+.mandi-change {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700;
+}
+
+/* Card bottom row */
+.mandi-card-bot {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mandi-market-row {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11.5px; color: var(--text2);
+}
+.mandi-market-name { color: var(--text2); }
+.mandi-range {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px;
+}
+.mandi-range-label { color: var(--text3); }
+.mandi-range-val   { color: var(--text2); font-weight: 600; }
+.mandi-range-sep   { color: var(--text4); }

@@ -7,6 +7,7 @@ import WeatherPage from './pages/WeatherPage';
 import SchemesPage from './pages/SchemesPage';
 import CropGuidePage from './pages/CropGuidePage';
 import DiseaseAnalyzerPage from './pages/DiseaseAnalyzerPage';
+import MandiPage from './pages/MandiPage';
 import Layout from './components/Layout';
 import './index.css';
 
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<ChatPage />} />
             <Route path="weather" element={<WeatherPage />} />
+            <Route path="mandi" element={<MandiPage />} />
             <Route path="schemes" element={<SchemesPage />} />
             <Route path="crops" element={<CropGuidePage />} />
             <Route path="disease" element={<DiseaseAnalyzerPage />} />

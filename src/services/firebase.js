@@ -1,17 +1,16 @@
 // src/services/firebase.js
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp, doc, updateDoc } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 
-// ⚠️  Replace with your Firebase project config from Firebase Console
-// Go to: Firebase Console → Project Settings → Your Apps → Web App → Config
+// ✅ Reads from .env — make sure your .env has these VITE_ variables
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey:            import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain:        import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId:         import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket:     import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId:             import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
@@ -75,4 +74,67 @@ export const logSession = async (userId, data) => {
       userId, ...data, timestamp: serverTimestamp()
     });
   } catch (err) { return null; }
+};
+
+// ── Disease Scan History ──────────────────────────────────────────────────────
+// Save a disease scan result (stores compressed thumbnail + diagnosis text)
+export const saveDiagnosisResult = async (userId, scan) => {
+  try {
+    return await addDoc(collection(db, 'disease_scans', userId, 'scans'), {
+      imageBase64: scan.imageBase64,
+      diagnosis:   scan.diagnosis,
+      cropHint:    scan.cropHint || '',
+      language:    scan.language || 'ta',
+      scannedAt:   serverTimestamp(),
+    });
+  } catch (err) {
+    console.warn('Disease scan save failed:', err.message);
+    return null;
+  }
+};
+
+// Fetch last N disease scans for a user
+export const getDiagnosisHistory = async (userId, limitCount = 20) => {
+  try {
+    const q = query(
+      collection(db, 'disease_scans', userId, 'scans'),
+      orderBy('scannedAt', 'desc'),
+      limit(limitCount)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.warn('Disease history fetch failed:', err.message);
+    return [];
+  }
+};
+
+// Delete a single scan from history
+export const deleteDiagnosisScan = async (userId, scanId) => {
+  try {
+    const { deleteDoc, doc: firestoreDoc } = await import('firebase/firestore');
+    await deleteDoc(firestoreDoc(db, 'disease_scans', userId, 'scans', scanId));
+    return true;
+  } catch (err) {
+    console.warn('Delete scan failed:', err.message);
+    return false;
+  }
+};
+
+// ── Image compression helper ──────────────────────────────────────────────────
+export const compressImageForStorage = (base64) => {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX = 150;
+      const scale = Math.min(MAX / img.width, MAX / img.height, 1);
+      canvas.width  = Math.round(img.width  * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.55).split(',')[1]);
+    };
+    img.onerror = () => resolve('');
+    img.src = `data:image/jpeg;base64,${base64}`;
+  });
 };

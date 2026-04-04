@@ -1,14 +1,14 @@
 // src/components/Layout.jsx — Uzhavar AI
 import { Outlet, NavLink } from 'react-router-dom';
-import { MessageCircle, Cloud, BookOpen, Leaf, Wifi, WifiOff, Microscope } from 'lucide-react';
+import { MessageCircle, Cloud, BookOpen, Leaf, Wifi, WifiOff, Microscope, TrendingUp } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import LanguageToggle from './LanguageToggle';
 import { useState, useEffect } from 'react';
 
 const T = {
-  en: { chat: 'Chat', weather: 'Weather', schemes: 'Schemes', crops: 'Crops', disease: 'Scan', tagline: 'AI Farm Assistant' },
-  ta: { chat: 'அரட்டை', weather: 'வானிலை', schemes: 'திட்டங்கள்', crops: 'பயிர்கள்', disease: 'நோய்', tagline: 'AI வேளாண் உதவியாளர்' },
-  hi: { chat: 'बातचीत', weather: 'मौसम', schemes: 'योजनाएं', crops: 'फसलें', disease: 'जांच', tagline: 'AI किसान सहायक' },
+  en: { chat: 'Chat', weather: 'Weather', schemes: 'Schemes', crops: 'Crops', disease: 'Scan', mandi: 'Mandi', tagline: 'AI Farm Assistant' },
+  ta: { chat: 'அரட்டை', weather: 'வானிலை', schemes: 'திட்டங்கள்', crops: 'பயிர்கள்', disease: 'நோய்', mandi: 'மண்டி', tagline: 'AI வேளாண் உதவியாளர்' },
+  hi: { chat: 'बातचीत', weather: 'मौसम', schemes: 'योजनाएं', crops: 'फसलें', disease: 'जांच', mandi: 'मंडी', tagline: 'AI किसान सहायक' },
 };
 
 export default function Layout() {
@@ -27,6 +27,7 @@ export default function Layout() {
   const navItems = [
     { to: '/',        label: t.chat,    Icon: MessageCircle, activeEmoji: '💬' },
     { to: '/weather', label: t.weather, Icon: Cloud,         activeEmoji: '🌤️' },
+    { to: '/mandi',   label: t.mandi,   Icon: TrendingUp,    activeEmoji: '📊' },
     { to: '/schemes', label: t.schemes, Icon: BookOpen,      activeEmoji: '📋' },
     { to: '/crops',   label: t.crops,   Icon: Leaf,          activeEmoji: '🌿' },
     { to: '/disease', label: t.disease, Icon: Microscope,    activeEmoji: '🔬' },
